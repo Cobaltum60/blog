@@ -167,9 +167,9 @@ document.addEventListener('visibilitychange', () => {
     const script = document.createElement('script');
     script.src = 'https://giscus.app/client.js';
     script.setAttribute('data-repo', 'Cobaltum60/blog');
-    script.setAttribute('data-repo-id', 'R_kgDOVW3agQ');
+    script.setAttribute('data-repo-id', 'R_kgDOWS67Dg');
     script.setAttribute('data-category', 'General');
-    script.setAttribute('data-category-id', 'DIC_kwDOVW3agc4DJoYs');
+    script.setAttribute('data-category-id', 'DIC_kwDOWS67Ds4DNb78');
     script.setAttribute('data-mapping', 'pathname');
     script.setAttribute('data-strict', '0');
     script.setAttribute('data-reactions-enabled', '1');

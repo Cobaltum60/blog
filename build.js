@@ -2,6 +2,13 @@ const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
 const { marked } = require('marked');
+const markedKatex = require('marked-katex-extension');
+
+marked.use(markedKatex({
+  throwOnError: false,
+  nonStandard: true,
+  output: 'htmlAndMathml',
+}));
 
 const ROOT = __dirname;
 const POSTS_DIR = path.join(ROOT, 'posts');
@@ -46,7 +53,12 @@ const posts = fs.readdirSync(POSTS_DIR)
     const { data, content } = matter(raw);
     const slug = f.replace(/\.md$/, '');
     
-    const plainText = content.replace(/[#*`>_\-\[\]()]/g, ' ');
+    const contentNoMath = content
+    .replace(/\$\$[\s\S]*?\$\$/g, ' ')
+    .replace(/\$[^$\n]*?\$/g, ' ')
+    .replace(/\\\[[\s\S]*?\\\]/g, ' ')
+    .replace(/\\\([\s\S]*?\\\)/g, ' ');
+    const plainText = contentNoMath.replace(/[#*`>_\-\[\]()]/g, ' ');
     const zhCount = (plainText.match(/[\u4e00-\u9fa5]/g) || []).length;
     const enCount = (plainText.match(/[a-zA-Z0-9]+/g) || []).length;
     const wordCount = zhCount + enCount;
@@ -89,6 +101,10 @@ fs.rmSync(DIST, { recursive: true, force: true });
 ensureDir(DIST);
 copyDir(STATIC_DIR, path.join(DIST, 'static'));
 copyDir(path.join(ROOT, 'images'), path.join(DIST, 'images'));
+copyDir(
+  path.join(ROOT, 'node_modules', 'katex', 'dist'),
+  path.join(DIST, 'static', 'katex')
+);
 
 // 3. 生成文章详情页
 ensureDir(path.join(DIST, 'posts'));
